@@ -1,0 +1,146 @@
+
+@font-face {
+	font-family: "TT Lakes";
+	src: url("fonts/TTLakes-Medium.woff2") format("woff2");
+	font-weight: 500;
+}
+
+* {
+	box-sizing: border-box;
+	font-family: "TT Lakes", Arial, sans-serif;
+}
+body {
+	margin: 0;
+	background: #f8f8f8;
+	color: #1b1c21;
+	font-size: 16px;
+	line-height: 24px;
+}
+.brands {
+	max-width: 1120px;
+	margin: 0 auto;
+	border-top: 1px solid #d9fff5;
+}
+h1 {
+	margin: 0;
+	padding: 15px 16px 16px;
+	background: linear-gradient(to right, #f8f8f8, white);
+	color: #6c6c72;
+	font-size: 16px;
+	font-weight: 400;
+	letter-spacing: -0.2px;
+	text-transform: uppercase;
+}
+
+.catalog {
+	padding: 16px 16px 0;
+}
+.swiper-wrapper {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.swiper-slide {
+	width: 240px;
+	height: auto;
+}
+.brand {
+	display: flex;
+	align-items: center;
+	height: 72px;
+	padding: 0 15px;
+	border: 1px solid #eaeaea;
+	border-radius: 6px;
+	background-color: white;
+	background-image: url("img/go.svg");
+	background-repeat: no-repeat;
+	background-position: right 15px center;
+}
+.brand img {
+	width: 128px;
+	height: 52px;
+}
+.brand:hover {
+	border-color: #ff3e79;
+}
+.catalog .swiper-pagination {
+	position: static;
+	margin: 16px 0 24px;
+}
+.catalog .swiper-pagination .swiper-pagination-bullet {
+	width: 12px;
+	height: 12px;
+	margin: 0 6px;
+	background: #ddd;
+	opacity: 1;
+}
+.catalog .swiper-pagination-bullet.swiper-pagination-bullet-active {
+	background: #b5b6bc;
+}
+.toggle {
+	display: none;
+	align-items: center;
+	gap: 8px;
+	margin: 20px 24px;
+	padding: 4px 0;
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+	color: inherit;
+	font: inherit;
+	font-weight: 500;
+	letter-spacing: -0.2px;
+}
+.toggle::before {
+	content: url("img/expand.svg");
+	height: 24px;
+}
+.toggle[aria-expanded="true"]::before {
+	transform: rotate(180deg);
+}
+
+@media (min-width: 768px) {
+	h1 {
+		padding: 15px 24px 16px;
+	}
+	.catalog {
+		padding: 24px 24px 0;
+	}
+	.catalog .swiper-wrapper {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 16px 24px;
+	}
+	.swiper-slide {
+		width: auto;
+	}
+	.catalog .swiper-pagination {
+		display: none;
+	}
+	.toggle {
+		display: inline-flex;
+	}
+}
+@media (min-width: 768px) and (width < 1120px) {
+	.collapsed li:nth-child(n + 7) {
+		display: none;
+	}
+}
+@media (min-width: 1120px) {
+	h1 {
+		padding: 15px 32px 16px;
+	}
+	.catalog {
+		padding: 24px 32px 0;
+	}
+	.toggle {
+		margin-left: 32px;
+	}
+	.catalog .swiper-wrapper {
+		grid-template-columns: repeat(4, 1fr);
+		column-gap: 32px;
+	}
+	.collapsed li:nth-child(n + 9) {
+		display: none;
+	}
+}
